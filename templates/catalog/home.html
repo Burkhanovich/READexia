@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load i18n catalog_tags %}
+
+{% block title %}READexia — {% trans "Find the Best Book Prices in Uzbekistan" %}{% endblock %}
+
+{% block content %}
+<section class="hero-fresh text-center position-relative">
+  <div class="container position-relative" style="z-index: 1;">
+    <h1 class="mb-3">{% trans "Find the cheapest" %}<br><span class="text-primary-green">{% trans "book prices" %}</span></h1>
+    <p class="lead mb-4">{% trans "Compare prices across Uzbekistan's bookstores in one search" %}</p>
+    <form action="{% url 'catalog:search' %}" method="get" class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="search-fresh d-flex">
+          <input type="search" name="q" class="form-control"
+                 placeholder="{% trans 'Title, author, or ISBN...' %}" autofocus>
+          <button class="btn btn-fresh" type="submit">
+            <i class="bi bi-search me-1"></i>{% trans "Search" %}
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Quick Stats -->
+    <div class="row justify-content-center mt-5 g-3">
+      <div class="col-auto">
+        <div class="quick-stat d-flex align-items-center gap-3">
+          <i class="bi bi-shop fs-4"></i>
+          <div class="text-start">
+            <div class="fw-bold text-primary-green">10+</div>
+            <small class="text-muted">{% trans "Bookstores" %}</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-auto">
+        <div class="quick-stat d-flex align-items-center gap-3">
+          <i class="bi bi-book fs-4"></i>
+          <div class="text-start">
+            <div class="fw-bold text-primary-green">1000+</div>
+            <small class="text-muted">{% trans "Books" %}</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-auto">
+        <div class="quick-stat d-flex align-items-center gap-3">
+          <i class="bi bi-piggy-bank fs-4"></i>
+          <div class="text-start">
+            <div class="fw-bold text-primary-green">30%</div>
+            <small class="text-muted">{% trans "Average savings" %}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+{% if categories %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="section-title mb-0">{% trans "Browse by Category" %}</h2>
+    <a href="{% url 'catalog:category_list' %}" class="btn btn-fresh-outline btn-sm">
+      {% trans "All Categories" %} <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+  <div class="row g-3">
+    {% for cat in categories %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="{% url 'catalog:category_detail' cat.slug %}" class="category-card d-flex align-items-center p-3">
+        <div class="category-icon me-3">
+          <i class="{{ cat.icon }}"></i>
+        </div>
+        <div>
+          <h6 class="mb-0">{{ cat.name }}</h6>
+          <small class="text-muted">{{ cat.book_count }} {% trans "books" %}</small>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Popular Books Section -->
+<section class="container py-5">
+  <h2 class="section-title text-center">{% trans "Recently updated books" %}</h2>
+
+  {% if popular_books %}
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for book in popular_books %}
+    <div class="col">
+      <div class="card-fresh h-100">
+        <div class="card-img-top text-center">
+          {% if book.cover_image_url %}
+          <img src="{{ book.cover_image_url }}" alt="{{ book.title }}"
+               style="height:180px;object-fit:contain;max-width:100%">
+          {% else %}
+          <div class="d-flex align-items-center justify-content-center" style="height:180px">
+            <i class="bi bi-book text-secondary-green" style="font-size:3.5rem;opacity:0.4"></i>
+          </div>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          {% if book.category %}
+          <a href="{% url 'catalog:category_detail' book.category.slug %}" class="badge badge-fresh mb-2">
+            {{ book.category.name }}
+          </a>
+          {% endif %}
+          <h6 class="card-title mb-2">
+            <a href="{% url 'catalog:book_detail' book.slug %}">
+              {{ book.title|truncatechars:45 }}
+            </a>
+          </h6>
+          <p class="text-muted small mb-3">{{ book.authors|truncatechars:30 }}</p>
+          {% if book.min_price %}
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">{% trans "from" %} {{ book.min_price|format_uzs }}</span>
+            <span class="badge-fresh small">
+              {{ book.num_stores }} <i class="bi bi-shop"></i>
+            </span>
+          </div>
+          {% else %}
+          <span class="text-muted small">{% trans "No listings" %}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <div class="stat-card d-inline-block px-5 py-4">
+      <i class="bi bi-inbox text-secondary-green" style="font-size:3.5rem;opacity:0.4"></i>
+      <p class="mt-3 mb-0 text-muted">{% trans "No books yet. Run the scraper to populate the catalog." %}</p>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Bookstores Section -->
+{% if bookstores %}
+<section class="container pb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="section-title mb-0">{% trans "Partner Bookstores" %}</h2>
+    <a href="{% url 'catalog:bookstore_list' %}" class="btn btn-fresh-outline btn-sm">
+      {% trans "All Stores" %} <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+  <div class="row g-3">
+    {% for store in bookstores %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{% url 'catalog:bookstore_detail' store.slug %}" class="store-card text-center p-3 d-block">
+        <i class="bi bi-shop fs-2 text-primary-green mb-2 d-block"></i>
+        <h6 class="mb-0 small">{{ store.name }}</h6>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Features Section -->
+<section class="container pb-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="bi bi-search"></i>
+        </div>
+        <h5>{% trans "Smart Search" %}</h5>
+        <p>{% trans "Find books by title, author, or ISBN across all stores" %}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="bi bi-graph-down-arrow"></i>
+        </div>
+        <h5>{% trans "Price Comparison" %}</h5>
+        <p>{% trans "Compare prices instantly and find the best deal" %}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="bi bi-bell"></i>
+        </div>
+        <h5>{% trans "Price Alerts" %}</h5>
+        <p>{% trans "Get notified when prices drop to your target" %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

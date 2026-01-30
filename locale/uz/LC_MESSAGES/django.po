@@ -1,0 +1,314 @@
+# Uzbek translations for READexia
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uz\n"
+
+msgid "Search books..."
+msgstr "Kitoblarni qidirish..."
+
+msgid "Wishlist"
+msgstr "Sevimlilar"
+
+msgid "Alerts"
+msgstr "Bildirishnomalar"
+
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
+
+msgid "Logout"
+msgstr "Chiqish"
+
+msgid "Login"
+msgstr "Kirish"
+
+msgid "Register"
+msgstr "Ro'yxatdan o'tish"
+
+msgid "Book price comparison in Uzbekistan"
+msgstr "O'zbekistonda kitob narxlarini solishtirish"
+
+msgid "We don't sell books. We help you find the best price."
+msgstr "Biz kitob sotmaymiz. Eng yaxshi narxni topishga yordam beramiz."
+
+msgid "Find the Best Book Prices in Uzbekistan"
+msgstr "O'zbekistonda eng yaxshi kitob narxlarini toping"
+
+msgid "Find the cheapest book prices"
+msgstr "Eng arzon kitob narxlarini toping"
+
+msgid "Compare prices across Uzbekistan's bookstores in one search"
+msgstr "Barcha do'konlardagi narxlarni bir qidiruvda solishtiring"
+
+msgid "Title, author, or ISBN..."
+msgstr "Nomi, muallif yoki ISBN..."
+
+msgid "Search"
+msgstr "Qidirish"
+
+msgid "Recently updated books"
+msgstr "Yaqinda yangilangan kitoblar"
+
+msgid "from"
+msgstr "dan"
+
+msgid "store"
+msgstr "do'kon"
+
+msgid "No listings"
+msgstr "Takliflar yo'q"
+
+msgid "No books yet. Run the scraper to populate the catalog."
+msgstr "Hozircha kitoblar yo'q. Katalogni to'ldirish uchun skraperni ishga tushiring."
+
+msgid "Search results for"
+msgstr "Qidiruv natijalari:"
+
+msgid "Search for a book"
+msgstr "Kitob qidirish"
+
+msgid "results"
+msgstr "natija"
+
+msgid "No books found for \"%(query)s\""
+msgstr "\"%(query)s\" bo'yicha kitoblar topilmadi"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Remove from Wishlist"
+msgstr "Sevimlilardan o'chirish"
+
+msgid "Add to Wishlist"
+msgstr "Sevimlilarga qo'shish"
+
+msgid "by"
+msgstr "muallif:"
+
+msgid "Description"
+msgstr "Tavsif"
+
+msgid "Price Comparison"
+msgstr "Narxlarni solishtirish"
+
+msgid "listings"
+msgstr "taklif"
+
+msgid "Store"
+msgstr "Do'kon"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Price"
+msgstr "Narx"
+
+msgid "Go to store"
+msgstr "Do'konga o'tish"
+
+msgid "No listings available at this time."
+msgstr "Hozircha takliflar mavjud emas."
+
+msgid "Set Price Alert"
+msgstr "Narx bildirishnomasini o'rnatish"
+
+msgid "Target price (UZS)"
+msgstr "Maqsadli narx (UZS)"
+
+msgid "e.g."
+msgstr "masalan"
+
+msgid "Create Alert"
+msgstr "Bildirishnoma yaratish"
+
+msgid "Username"
+msgstr "Foydalanuvchi nomi"
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "Invalid username or password."
+msgstr "Foydalanuvchi nomi yoki parol noto'g'ri."
+
+msgid "Don't have an account?"
+msgstr "Hisobingiz yo'qmi?"
+
+msgid "Create Account"
+msgstr "Hisob yaratish"
+
+msgid "Confirm Password"
+msgstr "Parolni tasdiqlang"
+
+msgid "Already have an account?"
+msgstr "Hisobingiz bormi?"
+
+msgid "My Wishlist"
+msgstr "Mening sevimlilarim"
+
+msgid "Remove"
+msgstr "O'chirish"
+
+msgid "Your wishlist is empty."
+msgstr "Sevimlilar ro'yxati bo'sh."
+
+msgid "Browse books"
+msgstr "Kitoblarni ko'rish"
+
+msgid "My Price Alerts"
+msgstr "Mening bildirishnomalarim"
+
+msgid "Book"
+msgstr "Kitob"
+
+msgid "Target Price"
+msgstr "Maqsadli narx"
+
+msgid "Status"
+msgstr "Holat"
+
+msgid "Created"
+msgstr "Yaratilgan"
+
+msgid "Active"
+msgstr "Faol"
+
+msgid "Inactive"
+msgstr "Nofaol"
+
+msgid "Triggered"
+msgstr "Ishga tushdi"
+
+msgid "ago"
+msgstr "oldin"
+
+msgid "No price alerts yet."
+msgstr "Hozircha bildirishnomalar yo'q."
+
+msgid "Searches Today"
+msgstr "Bugungi qidiruvlar"
+
+msgid "Book Views Today"
+msgstr "Bugungi ko'rishlar"
+
+msgid "Outbound Clicks Today"
+msgstr "Bugungi o'tishlar"
+
+msgid "Top Queries Today"
+msgstr "Bugungi top so'rovlar"
+
+msgid "Query"
+msgstr "So'rov"
+
+msgid "Count"
+msgstr "Soni"
+
+msgid "No searches yet today."
+msgstr "Bugun hali qidiruvlar yo'q."
+
+msgid "Top Clicked Books Today"
+msgstr "Bugungi eng ko'p bosilgan kitoblar"
+
+msgid "Clicks"
+msgstr "Bosishlar"
+
+msgid "No clicks yet today."
+msgstr "Bugun hali bosishlar yo'q."
+
+msgid "Clicks per Store Today"
+msgstr "Bugungi do'konlar bo'yicha bosishlar"
+
+msgid "No outbound clicks yet today."
+msgstr "Bugun hali tashqi o'tishlar yo'q."
+
+msgid "Recent Scraper Runs"
+msgstr "Oxirgi skraper ishga tushirishlari"
+
+msgid "Items"
+msgstr "Elementlar"
+
+msgid "When"
+msgstr "Qachon"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "FAIL"
+msgstr "XATO"
+
+msgid "Running"
+msgstr "Ishlayapti"
+
+msgid "No scraper runs yet."
+msgstr "Hozircha skraper ishga tushmagan."
+
+msgid "Categories"
+msgstr "Kategoriyalar"
+
+msgid "Stores"
+msgstr "Do'konlar"
+
+msgid "Browse by Category"
+msgstr "Kategoriya bo'yicha ko'rish"
+
+msgid "All Categories"
+msgstr "Barcha kategoriyalar"
+
+msgid "books"
+msgstr "kitob"
+
+msgid "Partner Bookstores"
+msgstr "Hamkor do'konlar"
+
+msgid "All Stores"
+msgstr "Barcha do'konlar"
+
+msgid "Smart Search"
+msgstr "Aqlli qidiruv"
+
+msgid "Find books by title, author, or ISBN across all stores"
+msgstr "Barcha do'konlarda nomi, muallif yoki ISBN bo'yicha kitoblarni toping"
+
+msgid "Price Alerts"
+msgstr "Narx bildirishnomalari"
+
+msgid "Get notified when prices drop to your target"
+msgstr "Narx maqsadingizga tushganda xabar oling"
+
+msgid "Bookstores"
+msgstr "Kitob do'konlari"
+
+msgid "Average savings"
+msgstr "O'rtacha tejash"
+
+msgid "Find the cheapest"
+msgstr "Eng arzonini toping"
+
+msgid "book prices"
+msgstr "kitob narxlari"
+
+msgid "No categories yet."
+msgstr "Hozircha kategoriyalar yo'q."
+
+msgid "No books in this category yet."
+msgstr "Bu kategoriyada hozircha kitoblar yo'q."
+
+msgid "We compare prices from these trusted bookstores in Uzbekistan"
+msgstr "Biz O'zbekistondagi ishonchli do'konlardan narxlarni solishtiramiz"
+
+msgid "Visit Store"
+msgstr "Do'konga tashrif"
+
+msgid "Books available at"
+msgstr "Mavjud kitoblar:"
+
+msgid "No books from this store yet."
+msgstr "Bu do'kondan hozircha kitoblar yo'q."
+
+msgid "No bookstores yet."
+msgstr "Hozircha do'konlar yo'q."
+
+msgid "pages"
+msgstr "sahifa"
+
+msgid "Sale"
+msgstr "Chegirma"

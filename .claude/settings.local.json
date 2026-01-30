@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker-compose up:*)",
+      "Bash(docker compose up:*)",
+      "Bash(python -m venv:*)",
+      "Bash(.venvScriptsactivate)",
+      "Bash(pip install:*)",
+      "Bash(.venv/Scripts/pip install:*)",
+      "Bash(.venv/Scripts/python:*)",
+      "Bash(curl:*)",
+      "Bash(.venv\\\\Scripts\\\\python manage.py makemigrations:*)",
+      "Bash(.venv\\\\Scripts\\\\python.exe:*)",
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(powershell \"Get-WmiObject Win32_Process -Filter \"\"name=''python.exe''\"\" | Select-Object ProcessId, CommandLine | Where-Object { $_CommandLine -like ''*manage*'' -or $_CommandLine -like ''*runserver*'' }\")",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(powershell \"cmd /c ''dir /x nul''\")",
+      "Bash(python -c \"import os; import ctypes; ctypes.windll.kernel32.DeleteFileW\\(r''\\\\?\\\\C:\\\\Users\\\\user\\\\Desktop\\\\READexia\\\\nul''\\)\")",
+      "Bash(powershell \"Get-ChildItem -Force | Where-Object { $_Name -eq ''nul'' }\")"
+    ]
+  }
+}

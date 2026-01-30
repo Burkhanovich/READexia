@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %} — READexia{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="section-title"><i class="bi bi-speedometer2 me-2 text-primary-green"></i>{% trans "Dashboard" %}</h1>
+
+  <!-- KPI Stats -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon primary">
+          <i class="bi bi-search"></i>
+        </div>
+        <div class="stat-value text-primary-green">{{ searches_today }}</div>
+        <div class="stat-label">{% trans "Searches Today" %}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon success">
+          <i class="bi bi-eye"></i>
+        </div>
+        <div class="stat-value text-secondary-green">{{ book_views_today }}</div>
+        <div class="stat-label">{% trans "Book Views Today" %}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon secondary">
+          <i class="bi bi-box-arrow-up-right"></i>
+        </div>
+        <div class="stat-value" style="color: var(--warning)">{{ outbound_today }}</div>
+        <div class="stat-label">{% trans "Outbound Clicks Today" %}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Top Queries -->
+    <div class="col-lg-6">
+      <div class="dashboard-card h-100">
+        <div class="card-header">
+          <i class="bi bi-search me-2 text-primary-green"></i>{% trans "Top Queries Today" %}
+        </div>
+        <div class="card-body p-0">
+          {% if top_queries %}
+          <table class="table table-fresh mb-0">
+            <thead>
+              <tr>
+                <th>{% trans "Query" %}</th>
+                <th class="text-end">{% trans "Count" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in top_queries %}
+              <tr>
+                <td>{{ row.search_query }}</td>
+                <td class="text-end"><span class="badge badge-fresh">{{ row.cnt }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="p-4 text-center text-muted">
+            <i class="bi bi-inbox fs-1 mb-2 text-secondary-green" style="opacity:0.3"></i>
+            <p class="mb-0">{% trans "No searches yet today." %}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Clicked Books -->
+    <div class="col-lg-6">
+      <div class="dashboard-card h-100">
+        <div class="card-header">
+          <i class="bi bi-book me-2 text-primary-green"></i>{% trans "Top Clicked Books Today" %}
+        </div>
+        <div class="card-body p-0">
+          {% if top_clicked_books %}
+          <table class="table table-fresh mb-0">
+            <thead>
+              <tr>
+                <th>{% trans "Book" %}</th>
+                <th class="text-end">{% trans "Clicks" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in top_clicked_books %}
+              <tr>
+                <td>
+                  <a href="{% url 'catalog:book_detail' row.book__slug %}" class="text-decoration-none">
+                    {{ row.book__title|truncatechars:35 }}
+                  </a>
+                </td>
+                <td class="text-end"><span class="badge badge-fresh">{{ row.cnt }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="p-4 text-center text-muted">
+            <i class="bi bi-inbox fs-1 mb-2 text-secondary-green" style="opacity:0.3"></i>
+            <p class="mb-0">{% trans "No clicks yet today." %}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Clicks per Store -->
+    <div class="col-lg-6">
+      <div class="dashboard-card h-100">
+        <div class="card-header">
+          <i class="bi bi-shop me-2 text-secondary-green"></i>{% trans "Clicks per Store Today" %}
+        </div>
+        <div class="card-body p-0">
+          {% if clicks_per_store %}
+          <table class="table table-fresh mb-0">
+            <thead>
+              <tr>
+                <th>{% trans "Store" %}</th>
+                <th class="text-end">{% trans "Clicks" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in clicks_per_store %}
+              <tr>
+                <td><i class="bi bi-shop me-2 text-muted"></i>{{ row.bookstore__name }}</td>
+                <td class="text-end"><span class="badge badge-fresh">{{ row.cnt }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="p-4 text-center text-muted">
+            <i class="bi bi-inbox fs-1 mb-2 text-secondary-green" style="opacity:0.3"></i>
+            <p class="mb-0">{% trans "No outbound clicks yet today." %}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Scraper Health -->
+    <div class="col-lg-6">
+      <div class="dashboard-card h-100">
+        <div class="card-header">
+          <i class="bi bi-gear me-2 text-muted"></i>{% trans "Recent Scraper Runs" %}
+        </div>
+        <div class="card-body p-0">
+          {% if recent_runs %}
+          <table class="table table-fresh mb-0">
+            <thead>
+              <tr>
+                <th>{% trans "Store" %}</th>
+                <th>{% trans "Status" %}</th>
+                <th>{% trans "Items" %}</th>
+                <th>{% trans "When" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for run in recent_runs %}
+              <tr>
+                <td>{{ run.bookstore.name }}</td>
+                <td>
+                  {% if run.status == "success" %}
+                  <span class="badge badge-success-fresh">{% trans "OK" %}</span>
+                  {% elif run.status == "failed" %}
+                  <span class="badge badge-danger-fresh">{% trans "FAIL" %}</span>
+                  {% else %}
+                  <span class="badge badge-fresh">{% trans "Running" %}</span>
+                  {% endif %}
+                </td>
+                <td>{{ run.items_found }}</td>
+                <td class="text-muted small">{{ run.started_at|timesince }} {% trans "ago" %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="p-4 text-center text-muted">
+            <i class="bi bi-inbox fs-1 mb-2 text-secondary-green" style="opacity:0.3"></i>
+            <p class="mb-0">{% trans "No scraper runs yet." %}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

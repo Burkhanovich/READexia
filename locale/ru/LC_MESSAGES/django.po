@@ -1,0 +1,314 @@
+# Russian translations for READexia
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Search books..."
+msgstr "Поиск книг..."
+
+msgid "Wishlist"
+msgstr "Избранное"
+
+msgid "Alerts"
+msgstr "Уведомления"
+
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "Logout"
+msgstr "Выйти"
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "Register"
+msgstr "Регистрация"
+
+msgid "Book price comparison in Uzbekistan"
+msgstr "Сравнение цен на книги в Узбекистане"
+
+msgid "We don't sell books. We help you find the best price."
+msgstr "Мы не продаём книги. Мы помогаем найти лучшую цену."
+
+msgid "Find the Best Book Prices in Uzbekistan"
+msgstr "Найдите лучшие цены на книги в Узбекистане"
+
+msgid "Find the cheapest book prices"
+msgstr "Найдите самые низкие цены на книги"
+
+msgid "Compare prices across Uzbekistan's bookstores in one search"
+msgstr "Сравните цены во всех книжных магазинах одним поиском"
+
+msgid "Title, author, or ISBN..."
+msgstr "Название, автор или ISBN..."
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Recently updated books"
+msgstr "Недавно обновлённые книги"
+
+msgid "from"
+msgstr "от"
+
+msgid "store"
+msgstr "магазин"
+
+msgid "No listings"
+msgstr "Нет предложений"
+
+msgid "No books yet. Run the scraper to populate the catalog."
+msgstr "Пока нет книг. Запустите скрапер для заполнения каталога."
+
+msgid "Search results for"
+msgstr "Результаты поиска по запросу"
+
+msgid "Search for a book"
+msgstr "Поиск книги"
+
+msgid "results"
+msgstr "результатов"
+
+msgid "No books found for \"%(query)s\""
+msgstr "Книги по запросу \"%(query)s\" не найдены"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Remove from Wishlist"
+msgstr "Удалить из избранного"
+
+msgid "Add to Wishlist"
+msgstr "Добавить в избранное"
+
+msgid "by"
+msgstr "автор:"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Price Comparison"
+msgstr "Сравнение цен"
+
+msgid "listings"
+msgstr "предложений"
+
+msgid "Store"
+msgstr "Магазин"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Go to store"
+msgstr "Перейти в магазин"
+
+msgid "No listings available at this time."
+msgstr "В данный момент предложения отсутствуют."
+
+msgid "Set Price Alert"
+msgstr "Установить уведомление о цене"
+
+msgid "Target price (UZS)"
+msgstr "Желаемая цена (UZS)"
+
+msgid "e.g."
+msgstr "например"
+
+msgid "Create Alert"
+msgstr "Создать уведомление"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Invalid username or password."
+msgstr "Неверное имя пользователя или пароль."
+
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
+
+msgid "Create Account"
+msgstr "Создать аккаунт"
+
+msgid "Confirm Password"
+msgstr "Подтвердите пароль"
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "My Wishlist"
+msgstr "Моё избранное"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Your wishlist is empty."
+msgstr "Ваш список избранного пуст."
+
+msgid "Browse books"
+msgstr "Просмотреть книги"
+
+msgid "My Price Alerts"
+msgstr "Мои уведомления"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Target Price"
+msgstr "Желаемая цена"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Created"
+msgstr "Создано"
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Inactive"
+msgstr "Неактивно"
+
+msgid "Triggered"
+msgstr "Сработало"
+
+msgid "ago"
+msgstr "назад"
+
+msgid "No price alerts yet."
+msgstr "Пока нет уведомлений."
+
+msgid "Searches Today"
+msgstr "Поисков сегодня"
+
+msgid "Book Views Today"
+msgstr "Просмотров сегодня"
+
+msgid "Outbound Clicks Today"
+msgstr "Переходов сегодня"
+
+msgid "Top Queries Today"
+msgstr "Топ запросов сегодня"
+
+msgid "Query"
+msgstr "Запрос"
+
+msgid "Count"
+msgstr "Количество"
+
+msgid "No searches yet today."
+msgstr "Сегодня ещё не было поисков."
+
+msgid "Top Clicked Books Today"
+msgstr "Топ книг по кликам сегодня"
+
+msgid "Clicks"
+msgstr "Клики"
+
+msgid "No clicks yet today."
+msgstr "Сегодня ещё не было кликов."
+
+msgid "Clicks per Store Today"
+msgstr "Клики по магазинам сегодня"
+
+msgid "No outbound clicks yet today."
+msgstr "Сегодня ещё не было переходов."
+
+msgid "Recent Scraper Runs"
+msgstr "Последние запуски скрапера"
+
+msgid "Items"
+msgstr "Элементов"
+
+msgid "When"
+msgstr "Когда"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "FAIL"
+msgstr "ОШИБКА"
+
+msgid "Running"
+msgstr "Выполняется"
+
+msgid "No scraper runs yet."
+msgstr "Скрапер ещё не запускался."
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Stores"
+msgstr "Магазины"
+
+msgid "Browse by Category"
+msgstr "Просмотр по категориям"
+
+msgid "All Categories"
+msgstr "Все категории"
+
+msgid "books"
+msgstr "книг"
+
+msgid "Partner Bookstores"
+msgstr "Партнёрские магазины"
+
+msgid "All Stores"
+msgstr "Все магазины"
+
+msgid "Smart Search"
+msgstr "Умный поиск"
+
+msgid "Find books by title, author, or ISBN across all stores"
+msgstr "Находите книги по названию, автору или ISBN во всех магазинах"
+
+msgid "Price Alerts"
+msgstr "Уведомления о ценах"
+
+msgid "Get notified when prices drop to your target"
+msgstr "Получайте уведомления о снижении цены"
+
+msgid "Bookstores"
+msgstr "Книжные магазины"
+
+msgid "Average savings"
+msgstr "Средняя экономия"
+
+msgid "Find the cheapest"
+msgstr "Найдите самые дешёвые"
+
+msgid "book prices"
+msgstr "цены на книги"
+
+msgid "No categories yet."
+msgstr "Пока нет категорий."
+
+msgid "No books in this category yet."
+msgstr "В этой категории пока нет книг."
+
+msgid "We compare prices from these trusted bookstores in Uzbekistan"
+msgstr "Мы сравниваем цены из проверенных книжных магазинов Узбекистана"
+
+msgid "Visit Store"
+msgstr "Посетить магазин"
+
+msgid "Books available at"
+msgstr "Книги в магазине"
+
+msgid "No books from this store yet."
+msgstr "Пока нет книг из этого магазина."
+
+msgid "No bookstores yet."
+msgstr "Пока нет магазинов."
+
+msgid "pages"
+msgstr "страниц"
+
+msgid "Sale"
+msgstr "Скидка"

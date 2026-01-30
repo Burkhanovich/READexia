@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Bookstores" %} — READexia{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="section-title">
+    <i class="bi bi-shop me-2 text-primary-green"></i>{% trans "Partner Bookstores" %}
+  </h1>
+  <p class="text-muted mb-4">{% trans "We compare prices from these trusted bookstores in Uzbekistan" %}</p>
+
+  <div class="row g-4">
+    {% for store in bookstores %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="{% url 'catalog:bookstore_detail' store.slug %}" class="store-card-large d-block text-center p-4">
+        <div class="store-icon-large mx-auto mb-3">
+          <i class="bi bi-shop"></i>
+        </div>
+        <h5 class="mb-2">{{ store.name }}</h5>
+        <span class="badge badge-fresh">{{ store.book_count }} {% trans "books" %}</span>
+        <div class="mt-3">
+          <small class="text-muted">{{ store.base_url }}</small>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="text-center py-5">
+        <div class="stat-card d-inline-block px-5 py-4">
+          <i class="bi bi-shop text-secondary-green" style="font-size:3.5rem;opacity:0.4"></i>
+          <p class="mt-3 mb-0 text-muted">{% trans "No bookstores yet." %}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

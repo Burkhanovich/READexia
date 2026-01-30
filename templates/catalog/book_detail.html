@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load i18n catalog_tags %}
+
+{% block title %}{{ book.title }} — READexia{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav class="mb-4">
+    <ol class="breadcrumb breadcrumb-fresh mb-0">
+      <li class="breadcrumb-item"><a href="{% url 'catalog:home' %}">{% trans "Home" %}</a></li>
+      {% if book.category %}
+      <li class="breadcrumb-item"><a href="{% url 'catalog:category_detail' book.category.slug %}">{{ book.category.name }}</a></li>
+      {% endif %}
+      <li class="breadcrumb-item active">{{ book.title|truncatechars:40 }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5">
+    <!-- Book Cover -->
+    <div class="col-lg-4">
+      <div class="card-fresh p-4 text-center sticky-top" style="top:100px">
+        {% if book.cover_image_url %}
+        <img src="{{ book.cover_image_url }}" alt="{{ book.title }}"
+             class="img-fluid rounded mb-4" style="max-height:350px;object-fit:contain">
+        {% else %}
+        <div class="d-flex align-items-center justify-content-center rounded mb-4"
+             style="height:300px;background:var(--accent-light)">
+          <i class="bi bi-book text-secondary-green" style="font-size:6rem;opacity:0.4"></i>
+        </div>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+          {% if in_wishlist %}
+          <form method="post" action="{% url 'accounts:wishlist_remove' book.id %}">
+            {% csrf_token %}
+            <button class="btn btn-fresh-outline w-100 mb-2">
+              <i class="bi bi-heart-fill text-primary-green"></i> {% trans "Remove from Wishlist" %}
+            </button>
+          </form>
+          {% else %}
+          <form method="post" action="{% url 'accounts:wishlist_add' book.id %}">
+            {% csrf_token %}
+            <button class="btn btn-fresh w-100 mb-2">
+              <i class="bi bi-heart"></i> {% trans "Add to Wishlist" %}
+            </button>
+          </form>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Book Details -->
+    <div class="col-lg-8">
+      {% if book.category %}
+      <a href="{% url 'catalog:category_detail' book.category.slug %}" class="badge badge-fresh mb-2">
+        <i class="{{ book.category.icon }} me-1"></i>{{ book.category.name }}
+      </a>
+      {% endif %}
+      <h1 class="section-title mb-2">{{ book.title }}</h1>
+      {% if book.authors %}
+      <p class="fs-5 text-muted mb-2">{% trans "by" %} <strong>{{ book.authors }}</strong></p>
+      {% endif %}
+      {% if book.rating %}
+      <div class="mb-3">
+        <i class="bi bi-star-fill text-warning"></i>
+        <span class="fw-bold">{{ book.rating }}</span>
+        <span class="text-muted">/ 5.0</span>
+      </div>
+      {% endif %}
+
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        {% if book.isbn13 %}
+        <span class="badge badge-fresh">ISBN-13: {{ book.isbn13 }}</span>
+        {% endif %}
+        {% if book.isbn10 %}
+        <span class="badge badge-fresh">ISBN-10: {{ book.isbn10 }}</span>
+        {% endif %}
+        {% if book.language %}
+        <span class="badge badge-fresh"><i class="bi bi-globe me-1"></i>{{ book.language|upper }}</span>
+        {% endif %}
+        {% if book.published_year %}
+        <span class="badge badge-fresh"><i class="bi bi-calendar me-1"></i>{{ book.published_year }}</span>
+        {% endif %}
+        {% if book.pages %}
+        <span class="badge badge-fresh"><i class="bi bi-file-earmark me-1"></i>{{ book.pages }} {% trans "pages" %}</span>
+        {% endif %}
+        {% if book.publisher %}
+        <span class="badge badge-fresh"><i class="bi bi-building me-1"></i>{{ book.publisher }}</span>
+        {% endif %}
+      </div>
+
+      {% if book.description %}
+      <div class="card-fresh p-4 mb-4">
+        <h5 class="mb-3"><i class="bi bi-file-text me-2 text-primary-green"></i>{% trans "Description" %}</h5>
+        <p class="text-muted mb-0">{{ book.description|linebreaksbr }}</p>
+      </div>
+      {% endif %}
+
+      <!-- Price Comparison Table -->
+      <div class="card-fresh overflow-hidden">
+        <div class="p-4 border-bottom" style="border-color: var(--border) !important">
+          <h5 class="mb-0">
+            <i class="bi bi-shop me-2 text-primary-green"></i>{% trans "Price Comparison" %}
+            <span class="badge badge-fresh ms-2">{{ listings|length }} {% trans "listings" %}</span>
+          </h5>
+        </div>
+
+        {% if listings %}
+        <div class="table-responsive">
+          <table class="table table-fresh mb-0">
+            <thead>
+              <tr>
+                <th>{% trans "Store" %}</th>
+                <th>{% trans "Format" %}</th>
+                <th>{% trans "Price" %}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for listing in listings %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-shop me-2 text-primary-green"></i>
+                    <strong>{{ listing.bookstore.name }}</strong>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge badge-fresh">{{ listing.get_format_display }}</span>
+                </td>
+                <td>
+                  <span class="price-tag fs-5">{{ listing.price_uzs|format_uzs }}</span>
+                  {% if listing.has_discount %}
+                  <br><span class="old-price">{{ listing.original_price|format_uzs }}</span>
+                  <span class="badge badge-success-fresh ms-1">{% trans "Sale" %}</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  <a href="{% url 'catalog:outbound' listing.id %}"
+                     class="btn btn-fresh btn-sm" target="_blank" rel="noopener">
+                    {% trans "Go to store" %} <i class="bi bi-box-arrow-up-right ms-1"></i>
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="p-5 text-center">
+          <i class="bi bi-inbox text-secondary-green" style="font-size:3rem;opacity:0.4"></i>
+          <p class="text-muted mt-3 mb-0">{% trans "No listings available at this time." %}</p>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if user.is_authenticated %}
+      <!-- Price Alert -->
+      <div class="card-fresh p-4 mt-4">
+        <h5 class="mb-3"><i class="bi bi-bell me-2 text-primary-green"></i>{% trans "Set Price Alert" %}</h5>
+        <form method="post" action="{% url 'accounts:alert_create' %}" class="row g-3 align-items-end">
+          {% csrf_token %}
+          <input type="hidden" name="book_id" value="{{ book.id }}">
+          <div class="col-md-6">
+            <label class="form-label text-muted small">{% trans "Target price (UZS)" %}</label>
+            <input type="number" name="target_price" class="form-control form-control-fresh" min="0"
+                   placeholder="{% trans 'e.g.' %} 80000" required>
+          </div>
+          <div class="col-md-6">
+            <button class="btn btn-fresh w-100" type="submit">
+              <i class="bi bi-bell me-2"></i>{% trans "Create Alert" %}
+            </button>
+          </div>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

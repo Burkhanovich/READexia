@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Login" %} — READexia{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+      <div class="auth-card">
+        <div class="text-center mb-4">
+          <i class="bi bi-person-circle fs-1 text-primary-green mb-3"></i>
+          <h3 class="section-title mb-0">{% trans "Login" %}</h3>
+        </div>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-4">
+            <label class="form-label text-muted small">{% trans "Username" %}</label>
+            <input type="text" name="username" class="form-control form-control-fresh" required autofocus>
+          </div>
+          <div class="mb-4">
+            <label class="form-label text-muted small">{% trans "Password" %}</label>
+            <input type="password" name="password" class="form-control form-control-fresh" required>
+          </div>
+          {% if form.errors %}
+          <div class="alert alert-fresh mb-4" style="border-color: var(--danger); background: #fef2f2;">
+            <i class="bi bi-exclamation-circle me-2" style="color: var(--danger)"></i>
+            {% trans "Invalid username or password." %}
+          </div>
+          {% endif %}
+          <button class="btn btn-fresh w-100 py-3" type="submit">
+            <i class="bi bi-box-arrow-in-right me-2"></i>{% trans "Login" %}
+          </button>
+        </form>
+        <p class="text-center mt-4 mb-0 text-muted">
+          {% trans "Don't have an account?" %}
+          <a href="{% url 'accounts:register' %}" class="text-primary-green text-decoration-none fw-bold">{% trans "Register" %}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

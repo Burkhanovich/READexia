@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n catalog_tags %}
+
+{% block title %}{% trans "My Price Alerts" %} — READexia{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="section-title">
+    <i class="bi bi-bell me-2 text-primary-green"></i>{% trans "My Price Alerts" %}
+  </h1>
+
+  {% if alerts %}
+  <div class="card-fresh overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-fresh mb-0">
+        <thead>
+          <tr>
+            <th>{% trans "Book" %}</th>
+            <th>{% trans "Target Price" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Created" %}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for alert in alerts %}
+          <tr>
+            <td>
+              <a href="{% url 'catalog:book_detail' alert.book.slug %}" class="text-decoration-none">
+                {{ alert.book.title|truncatechars:40 }}
+              </a>
+            </td>
+            <td>
+              <span class="price-tag">{{ alert.target_price|format_uzs }}</span>
+            </td>
+            <td>
+              {% if alert.is_active %}
+              <span class="badge badge-success-fresh">{% trans "Active" %}</span>
+              {% else %}
+              <span class="badge badge-fresh">{% trans "Inactive" %}</span>
+              {% endif %}
+              {% if alert.triggered_at %}
+              <br><small class="text-muted">{% trans "Triggered" %} {{ alert.triggered_at|timesince }} {% trans "ago" %}</small>
+              {% endif %}
+            </td>
+            <td class="text-muted">{{ alert.created_at|date:"M d, Y" }}</td>
+            <td class="text-end">
+              <form method="post" action="{% url 'accounts:alert_delete' alert.id %}">
+                {% csrf_token %}
+                <button class="btn btn-fresh-outline btn-sm">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <div class="stat-card d-inline-block px-5 py-5">
+      <i class="bi bi-bell text-secondary-green" style="font-size:4rem;opacity:0.3"></i>
+      <p class="mt-3 mb-4 text-muted">{% trans "No price alerts yet." %}</p>
+      <a href="{% url 'catalog:home' %}" class="btn btn-fresh">
+        <i class="bi bi-search me-2"></i>{% trans "Browse books" %}
+      </a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
