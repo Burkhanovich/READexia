@@ -17,7 +17,12 @@
       "Bash(findstr:*)",
       "Bash(powershell \"cmd /c ''dir /x nul''\")",
       "Bash(python -c \"import os; import ctypes; ctypes.windll.kernel32.DeleteFileW\\(r''\\\\?\\\\C:\\\\Users\\\\user\\\\Desktop\\\\READexia\\\\nul''\\)\")",
-      "Bash(powershell \"Get-ChildItem -Force | Where-Object { $_Name -eq ''nul'' }\")"
+      "Bash(powershell \"Get-ChildItem -Force | Where-Object { $_Name -eq ''nul'' }\")",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }
