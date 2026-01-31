@@ -22,7 +22,10 @@
       "Bash(git push:*)",
       "Bash(git config:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(python -c \"import subprocess; subprocess.run\\([''cmd'', ''/c'', ''del'', ''/f'', ''/q'', ''\\\\\\\\?\\\\C:\\\\Users\\\\user\\\\Desktop\\\\READexia\\\\nul''], shell=False\\)\")",
+      "Bash(python -c \"import os; os.system\\(r''cmd /c \"\"del /f /q \\\\?\\\\C:\\\\Users\\\\user\\\\Desktop\\\\READexia\\\\nul\"\"''\\)\")",
+      "Bash(cmd //c \"C:\\\\Users\\\\user\\\\Desktop\\\\READexia\\\\delete_nul.bat\")"
     ]
   }
 }
